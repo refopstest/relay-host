@@ -24,6 +24,7 @@ ASSETS = {
     "windows": ("actions-runner-win-x64-%s.zip", "f48e0750a21812bca5f82de5f7f5aeae71abee647fab5a582f1742d07eba455f"),
     "macos": ("actions-runner-osx-arm64-%s.tar.gz", "df4cebda25c86a886ed204e49fee63f5c2e7cec5f447b5c98440a826bbdf9df2"),
 }
+MACOS_X64 = ("actions-runner-osx-x64-%s.tar.gz", "dea7a58796ce215fc424a8b27c0fdd9b813fa5fc03d109a4a1d38131d6bfa1a3")
 MAX_SECONDS = 345 * 60
 EXPECTED = {"Linux": "linux", "Windows": "windows", "Darwin": "macos"}
 
@@ -60,7 +61,7 @@ def ask_jit(token, relay_id):
 
 
 def download(system, root):
-    pattern, digest = ASSETS[system]
+    pattern, digest = MACOS_X64 if system == "macos" and platform.machine() in ("x86_64", "AMD64") else ASSETS[system]
     name = pattern % VERSION
     archive = root / name
     with urllib.request.urlopen("https://github.com/actions/runner/releases/download/v%s/%s" % (VERSION, name), timeout=120) as r, archive.open("wb") as out:
