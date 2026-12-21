@@ -52,7 +52,11 @@ def ask_jit(token, relay_id):
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.load(r)
     except urllib.error.HTTPError as error:
-        raise RuntimeError("relay refused the request: HTTP %d" % error.code) from None
+        try:
+            reason = str(json.load(error).get("reason", ""))[:120]
+        except Exception:
+            reason = ""
+        raise RuntimeError("relay refused the request: HTTP %d %s" % (error.code, reason)) from None
 
 
 def download(system, root):
