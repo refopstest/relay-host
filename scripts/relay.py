@@ -25,7 +25,7 @@ ASSETS = {
     "macos": ("actions-runner-osx-arm64-%s.tar.gz", "df4cebda25c86a886ed204e49fee63f5c2e7cec5f447b5c98440a826bbdf9df2"),
 }
 MACOS_X64 = ("actions-runner-osx-x64-%s.tar.gz", "dea7a58796ce215fc424a8b27c0fdd9b813fa5fc03d109a4a1d38131d6bfa1a3")
-MAX_SECONDS = 345 * 60
+MAX_SECONDS = 356 * 60
 EXPECTED = {"Linux": "linux", "Windows": "windows", "Darwin": "macos"}
 
 
